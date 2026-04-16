@@ -2,6 +2,28 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Create your local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Required variables:
+
+- `GITHUB_ISSUES_API_URL` (example: `https://api.github.com/repos/facebook/react/issues`)
+- `GEMINI_API_KEY`
+- `GITHUB_ID` (GitHub OAuth App client ID)
+- `GITHUB_SECRET` (GitHub OAuth App client secret)
+- `NEXTAUTH_SECRET` (random secret for NextAuth JWT/session encryption)
+- `NEXTAUTH_URL` (for local dev: `http://localhost:3000`)
+
+## GitHub OAuth Setup
+
+1. Create a GitHub OAuth App in GitHub Developer Settings.
+2. Set callback URL to `http://localhost:3000/api/auth/callback/github`.
+3. Copy client ID/secret into `.env.local` as `GITHUB_ID` and `GITHUB_SECRET`.
+4. Start app and use the Login with GitHub button on `/`.
+
 First, run the development server:
 
 ```bash
@@ -34,3 +56,4 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# chnage_log_generator
